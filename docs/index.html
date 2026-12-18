@@ -378,6 +378,19 @@
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--surface); }
 
+    tbody tr.rate-row {
+      cursor: pointer;
+    }
+
+    tbody tr.rate-row:hover td:first-child {
+      color: var(--blue);
+    }
+
+    tbody tr.rate-row:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+
     td.code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
@@ -972,7 +985,8 @@
           body.innerHTML = list
             .map(function (item) {
               return (
-                '<tr>' +
+                '<tr class="rate-row" tabindex="0" data-code="' + escapeHtml(item.code) +
+                '" title="Показать динамику">' +
                 '<td>' + escapeHtml(item.name) + '</td>' +
                 '<td class="code">' + escapeHtml(item.code) + '</td>' +
                 '<td class="num">' + formatValue(item.value) + '</td>' +
@@ -1343,6 +1357,23 @@
         $('dyn-form').addEventListener('submit', function (event) {
           event.preventDefault();
           loadDynamics();
+        });
+
+        /** Клик (или Enter/Space) по строке таблицы: код валюты попадает в форму динамики. */
+        $('rates-body').addEventListener('click', function (event) {
+          var row = event.target && event.target.closest ? event.target.closest('tr.rate-row') : null;
+          if (!row) return;
+          $('dyn-code').value = row.getAttribute('data-code') || '';
+          onDynCodeChanged();
+        });
+
+        $('rates-body').addEventListener('keydown', function (event) {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          var row = event.target && event.target.closest ? event.target.closest('tr.rate-row') : null;
+          if (!row) return;
+          event.preventDefault();
+          $('dyn-code').value = row.getAttribute('data-code') || '';
+          onDynCodeChanged();
         });
 
         // ─────────────────────────── старт
