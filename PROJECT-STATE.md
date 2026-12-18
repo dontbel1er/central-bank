@@ -1,6 +1,8 @@
 # SOAP-прокси к веб-службе ЦБ РФ — состояние
 
 Путь: `C:\final\node1` | Стек: Node.js 24 (ESM), `soap` 1.14, ванильный HTML/JS в `docs/` | Обновлён: 2026-12-18
+Репозиторий: https://github.com/dontbel1er/central-bank (ветка `main`; `README.md` в репозиторий не входит, исключён через `.git/info/exclude`)
+GitHub Pages: https://dontbel1er.github.io/central-bank/ (`main` / `docs`, включено через API)
 
 ## Что сделано
 
