@@ -1,0 +1,26 @@
+{
+  "name": "cbr-soap-proxy",
+  "version": "1.0.0",
+  "description": "SOAP-клиент и SOAP-сервер(прокси) к веб-службе ЦБ РФ: getValutes / getValute",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node scripts/start-proxy.js",
+    "demo": "node scripts/demo-client.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "keywords": [
+    "soap",
+    "cbr",
+    "цб",
+    "валюты",
+    "proxy"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "soap": "^1.14.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ЦБ РФ - курсы валют</title>
+    <style>
+    :root {
+      /* Палитра из DESIGN.md (Miro design analysis) */
+      --canvas: #ffffff;
+      --surface: #f7f8fa;
+      --surface-soft: #fafbfc;
+      --surface-yellow: #fff8e0;
+      --hairline: #e0e2e8;
+      --hairline-soft: #eef0f3;
+      --hairline-strong: #c7cad5;
+      --ink-deep: #050038;
+      --ink: #1c1c1e;
+      --charcoal: #2c2c34;
+      --slate: #555a6a;
+      --steel: #6b6f7e;
+      --stone: #8e91a0;
+      --muted: #a5a8b5;
+      --yellow: #ffd02f;
+      --yellow-deep: #fcb900;
+      --yellow-light: #fff4c4;
+      --yellow-dark: #746019;
+      --blue: #4262ff;
+      --blue-450: #5b76fe;
+      --blue-pressed: #2a41b6;
+      --coral-light: #ffc6c6;
+      --coral-dark: #600000;
+      --rose-light: #fde0f0;
+      --teal-light: #c3faf5;
+      --moss-dark: #187574;
+      --orange-light: #ffe6cd;
+      --red-bg: #fbd4d4;
+      --red-border: #e3c5c5;
+      --red-dark: #600000;
+      --success: #00b473;
+      --footer-bg: #1c1c1e;
+      --on-dark: #ffffff;
+      --on-dark-muted: #a5a8b5;
+
+      /* Акцент для SVG-графика */
+      --accent: #4262ff;
+
+      /* Тени: 0 flat, 1 subtle, 2 card, 4 modal */
+      --shadow-1: 0 1px 2px rgba(5, 0, 56, 0.04);
+      --shadow-2: 0 4px 12px rgba(5, 0, 56, 0.06);
+      --shadow-4: 0 16px 48px -8px rgba(5, 0, 56, 0.12);
+
+      /* Радиусы */
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+      --r-xxxl: 28px;
+      --r-full: 9999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Roobert PRO", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Промо-полоса ─── */
+    .promo {
+      background: var(--ink);
+      color: var(--on-dark);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .promo-pill {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      white-space: nowrap;
+    }
+
+    /* ─── Навигация ─── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      flex: none;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ─── Контейнер ─── */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 96px;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding: 64px 0 40px;
+      max-width: 760px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--r-full);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .badge-yellow {
+      background: var(--surface-yellow);
+      color: var(--yellow-dark);
+    }
+
+    h1 {
+      margin: 16px 0 0;
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+
+    /* ─── Карточки ─── */
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline-soft);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      min-width: 0;
+      box-shadow: var(--shadow-1);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .meta {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--steel);
+    }
+
+    /* ─── Кнопки: пилюли ─── */
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--r-full);
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      padding: 12px 24px;
+      min-height: 44px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    button.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--on-dark);
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+
+    button.secondary {
+      background: transparent;
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+
+    button:disabled {
+      background: var(--hairline);
+      border-color: var(--hairline);
+      color: var(--muted);
+      cursor: progress;
+    }
+
+    button.ghost {
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: var(--r-md);
+    }
+
+    /* ─── Поиск ─── */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      flex: 1 1 220px;
+      min-width: 0;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search::placeholder { color: var(--muted); }
+
+    .search:focus,
+    .field input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px var(--blue);
+      background: var(--canvas);
+    }
+
+    /* ─── Таблица ─── */
+    .table-wrap {
+      overflow: auto;
+      max-height: 468px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--canvas);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    thead th.num { text-align: right; }
+
+    thead th button {
+      all: unset;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      padding: 0;
+      min-height: 0;
+      border-radius: 0;
+    }
+
+    thead th button:hover { color: var(--ink); }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline-soft);
+      vertical-align: middle;
+      color: var(--charcoal);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface); }
+
+    td.code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--stone);
+      white-space: nowrap;
+    }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .empty {
+      padding: 32px 8px;
+      text-align: center;
+      color: var(--steel);
+      font-size: 14px;
+    }
+
+    /* ─── Динамика: форма ─── */
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 150px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-md);
+      background: var(--canvas);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    /* ─── График ─── */
+    .chart-box {
+      position: relative;
+      border: 1px solid var(--hairline-soft);
+      border-radius: var(--r-lg);
+      padding: 12px 8px 4px;
+      background: var(--surface-soft);
+    }
+
+    .chart-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: pan-y;
+    }
+
+    .chart-dot {
+      pointer-events: none;
+      transition: stroke-width 0.12s ease;
+    }
+
+    .chart-dot.is-active {
+      stroke: var(--canvas);
+      stroke-width: 2;
+    }
+
+    .chart-tip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: var(--r-md);
+      background: var(--ink);
+      color: var(--on-dark);
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translate(-50%, 0);
+      box-shadow: var(--shadow-2);
+    }
+
+    .chart-tip[hidden] { display: none; }
+
+    .chart-tip span {
+      font-size: 11px;
+      color: var(--on-dark-muted);
+    }
+
+    .chart-tip b {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-empty {
+      display: grid;
+      place-items: center;
+      min-height: 200px;
+      color: var(--steel);
+      font-size: 14px;
+    }
+
+    /* ─── Статистика: пастельные плитки ─── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      border-radius: var(--r-xxxl);
+      padding: 18px 20px;
+      background: var(--surface);
+      min-width: 0;
+    }
+
+    .stat:nth-child(1) { background: var(--teal-light); }
+    .stat:nth-child(2) { background: var(--rose-light); }
+    .stat:nth-child(3) { background: var(--surface-yellow); }
+    .stat:nth-child(4) { background: var(--orange-light); }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .stat.up b { color: #00714a; }
+    .stat.down b { color: var(--coral-dark); }
+
+    /* ─── Состояния ─── */
+    .alert {
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      border-radius: var(--r-lg);
+      font-size: 14px;
+      background: var(--red-bg);
+      color: var(--red-dark);
+      border: 1px solid var(--red-border);
+    }
+
+    .alert[hidden] { display: none; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--hairline);
+      border-top-color: var(--blue);
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+      vertical-align: -3px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--steel);
+      font-size: 14px;
+      padding: 6px 0;
+    }
+
+    .loading-row[hidden] { display: none; }
+
+    /* ─── Подвал ─── */
+    .footer {
+      background: var(--footer-bg);
+      color: var(--on-dark-muted);
+      padding: 48px 32px;
+      margin-top: 0;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--on-dark);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .footer-brand .brand-mark {
+      width: 30px;
+      height: 30px;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: var(--on-dark-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--on-dark); }
+
+/* ─── Сетка и адаптив ─── */
+    @media (min-width: 1024px) {
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .wrap { padding: 0 24px 64px; }
+      .nav-inner { padding: 0 24px; }
+      .hero { padding: 40px 0 32px; }
+      h1 { font-size: 36px; letter-spacing: -0.8px; }
+    }
+
+    @media (max-width: 767px) {
+      .wrap { padding: 0 16px 48px; }
+      .nav-inner { padding: 0 16px; height: 60px; }
+      .brand-name { font-size: 16px; }
+      h1 { font-size: 32px; }
+      .subtitle { font-size: 16px; }
+      h2 { font-size: 24px; }
+      .card { padding: 20px; border-radius: var(--r-lg); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat { border-radius: 20px; padding: 16px; }
+      .stat b { font-size: 20px; }
+      .table-wrap { max-height: 380px; }
+      .footer { padding: 40px 16px; }
+      .promo { font-size: 13px; }
+    }
+
+    @media (max-width: 479px) {
+      .stats { grid-template-columns: minmax(0, 1fr); }
+    }
+    </style>
+  </head>
+  <body>
+    <div class="promo">
+      <span>Официальные курсы и динамика валют</span>
+      <span class="promo-pill">ЦБ РФ</span>
+      <span>данные веб-службы Банка России</span>
+    </div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">ЦБ</div>
+          <span class="brand-name">Курсы валют ЦБ РФ</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge badge-yellow">Данные Банка России</span>
+        <h1>Курсы валют ЦБ РФ</h1>
+        <p class="subtitle">Официальные курсы и динамика - данные веб-службы Банка России</p>
+      </section>
+
+      <div class="alert" id="alert" role="alert" hidden></div>
+
+      <div class="grid split">
+        <section class="card" aria-labelledby="rates-title">
+          <div class="card-head">
+            <div>
+              <h2 id="rates-title">Курсы на сегодня</h2>
+              <div class="meta" id="rates-meta">-</div>
+            </div>
+            <button type="button" class="primary" id="rates-refresh">Обновить</button>
+          </div>
+
+          <div class="toolbar" style="margin-bottom: 12px">
+            <input
+              class="search"
+              id="rates-search"
+              type="search"
+              placeholder="Поиск по названию или коду…"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="loading-row" id="rates-loading" hidden>
+            <span class="spinner" aria-hidden="true"></span> Загружаю курсы…
+          </div>
+
+          <div class="table-wrap" id="rates-table-wrap" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th>Валюта</th>
+                  <th>Код</th>
+                  <th class="num">
+                    <button type="button" id="sort-value" aria-live="polite">
+                      Курс, ₽ <span id="sort-mark">↓</span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="rates-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty" id="rates-empty" hidden>Ничего не найдено</div>
+        </section>
+
+        <section class="card" aria-labelledby="dyn-title">
+          <div class="card-head">
+            <div>
+              <h2 id="dyn-title">Динамика валюты</h2>
+              <div class="meta" id="dyn-meta">выберите валюту и период</div>
+            </div>
+          </div>
+
+          <form id="dyn-form" class="form-row">
+            <div class="field" style="flex: 2 1 200px">
+              <label for="dyn-code">Валюта</label>
+              <input id="dyn-code" list="codes" value="R01235" placeholder="R01235" required />
+              <datalist id="codes"></datalist>
+            </div>
+            <div class="field">
+              <label for="dyn-from">С</label>
+              <input id="dyn-from" type="date" required />
+            </div>
+            <div class="field">
+              <label for="dyn-to">По</label>
+              <input id="dyn-to" type="date" required />
+            </div>
+            <button type="submit" class="primary" id="dyn-submit">Показать</button>
+          </form>
+
+          <div class="loading-row" id="dyn-loading" hidden>
+            <span class="spinner" aria-hidden="true"></span> Загружаю динамику…
+          </div>
+
+          <div class="chart-box" id="chart-box">
+            <div class="chart-empty" id="chart-empty">Здесь появится график</div>
+          </div>
+
+          <div class="stats" id="dyn-stats" hidden>
+            <div class="stat"><b id="stat-min">-</b><span>минимум</span></div>
+            <div class="stat"><b id="stat-max">-</b><span>максимум</span></div>
+            <div class="stat"><b id="stat-avg">-</b><span>средний</span></div>
+            <div class="stat" id="stat-change-box"><b id="stat-change">-</b><span>изменение</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand-mark" aria-hidden="true">ЦБ</div>
+          <span>Курсы валют ЦБ РФ</span>
+        </div>
+        <nav class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://www.cbr.ru/" target="_blank" rel="noopener">Банк России</a>
+          <a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener">Курсы на сайте ЦБ</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // ─────────────────────────── конфигурация API
+        var PUBLIC_API = 'https://college.birukov.cc';
+
+        /**
+         * Если страницу отдаёт сам прокси (в ответе есть заголовок X-Cbr-Proxy),
+         * берём API с его origin; иначе - публичный API (GitHub Pages и т.п.).
+         */
+        async function detectApi() {
+          if (location.protocol.indexOf('http') !== 0) return PUBLIC_API;
+
+          var controller = new AbortController();
+          var timer = setTimeout(function () { controller.abort(); }, 2000);
+          try {
+            var response = await fetch(new URL('./', location.href).href, {
+              method: 'HEAD',
+              signal: controller.signal,
+              cache: 'no-store',
+            });
+            if (response.ok && response.headers.get('x-cbr-proxy') === '1') {
+              return location.origin;
+            }
+          } catch (e) { /* не наш прокси - работаем с публичным API */ }
+          finally { clearTimeout(timer); }
+
+          return PUBLIC_API;
+        }
+
+        var apiBase = PUBLIC_API;
+
+        // ─────────────────────────── утилиты
+        function $(id) { return document.getElementById(id); }
+
+        function show(el, visible) {
+          if (!el) return;
+          el.hidden = !visible;
+        }
+
+        function setAlert(message) {
+          var box = $('alert');
+          if (!message) {
+            box.hidden = true;
+            box.textContent = '';
+            return;
+          }
+          box.hidden = false;
+          box.textContent = message;
+        }
+
+        function formatValue(value) {
+          var v = Number(value);
+          var digits = v !== 0 && Math.abs(v) < 0.01 ? 6 : 4;
+          return v.toLocaleString('ru-RU', {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits,
+          });
+        }
+
+        function formatShort(value) {
+          var v = Number(value);
+          var digits = v !== 0 && Math.abs(v) < 0.01 ? 6 : 2;
+          return v.toLocaleString('ru-RU', {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits,
+          });
+        }
+
+        function pad(n) { return String(n).padStart(2, '0'); }
+
+        function toIso(date) {
+          return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+        }
+
+        function isoToApi(iso) {
+          var parts = String(iso).split('-');
+          if (parts.length !== 3) return iso;
+          return parts[2] + '.' + parts[1] + '.' + parts[0];
+        }
+
+        function escapeHtml(text) {
+          return String(text).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+          });
+        }
+
+        /** Ошибки веб-службы ЦБ РФ приходят как текст JS-исключения - переводим в понятный вид. */
+        function friendlyError(message) {
+          var text = String(message || '');
+          if (/ValuteCursDynamic|is not a function|Cannot read propert/i.test(text)) {
+            return 'за выбранный период данных нет. Попробуйте расширить диапазон дат.';
+          }
+          return text;
+        }
+
+        function apiUrl(path, params) {
+          var url = apiBase + path;
+          if (params) {
+            var qs = new URLSearchParams();
+            Object.keys(params).forEach(function (key) {
+              var value = params[key];
+              if (value !== undefined && value !== null && value !== '') qs.set(key, value);
+            });
+            var query = qs.toString();
+            if (query) url += '?' + query;
+          }
+          return url;
+        }
+
+        async function requestJson(path, params) {
+          var controller = new AbortController();
+          var timer = setTimeout(function () { controller.abort(); }, 15000);
+          try {
+            var response = await fetch(apiUrl(path, params), {
+              signal: controller.signal,
+              headers: { Accept: 'application/json' },
+            });
+            var body;
+            try {
+              body = await response.json();
+            } catch (e) {
+              throw new Error('Сервер вернул не JSON (HTTP ' + response.status + ')');
+            }
+            if (!response.ok) {
+              throw new Error((body && body.error) || ('HTTP ' + response.status));
+            }
+            if (body && body.error) throw new Error(body.error);
+            return body;
+          } catch (error) {
+            if (error.name === 'AbortError') {
+              throw new Error('Сервер не ответил за 15 секунд');
+            }
+            if (error instanceof TypeError) {
+              throw new Error('Нет связи с API. Проверьте адрес источника или CORS.');
+            }
+            throw error;
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        // ─────────────────────────── состояние
+        var chartBox = $('chart-box');
+        chartBox.addEventListener('pointermove', moveChartTip);
+        chartBox.addEventListener('pointerdown', moveChartTip);
+        chartBox.addEventListener('pointerleave', hideChartTip);
+        chartBox.addEventListener('pointercancel', hideChartTip);
+        var state = {
+          rates: [],
+          ratesLoaded: false,
+          sortDesc: true,
+          filter: '',
+          chart: [],
+          chartLayout: null,
+        };
+
+        // ─────────────────────────── курсы на сегодня
+        function renderRates() {
+          var body = $('rates-body');
+          var query = state.filter.trim().toLowerCase();
+
+          var list = state.rates.filter(function (item) {
+            if (!query) return true;
+            return (
+              String(item.name).toLowerCase().indexOf(query) !== -1 ||
+              String(item.code).toLowerCase().indexOf(query) !== -1
+            );
+          });
+
+          list = list.slice().sort(function (a, b) {
+            return state.sortDesc ? b.value - a.value : a.value - b.value;
+          });
+
+          body.innerHTML = list
+            .map(function (item) {
+              return (
+                '<tr>' +
+                '<td>' + escapeHtml(item.name) + '</td>' +
+                '<td class="code">' + escapeHtml(item.code) + '</td>' +
+                '<td class="num">' + formatValue(item.value) + '</td>' +
+                '</tr>'
+              );
+            })
+            .join('');
+
+          var hasRows = list.length > 0;
+          show($('rates-table-wrap'), hasRows);
+          show($('rates-empty'), !hasRows && state.ratesLoaded);
+          if (!hasRows && state.ratesLoaded) {
+            $('rates-empty').textContent = query ? 'Ничего не найдено' : 'Список валют пуст';
+          }
+
+          if (state.ratesLoaded) {
+            $('rates-meta').textContent =
+              'валют: ' + state.rates.length + ' · обновлено ' + new Date().toLocaleTimeString('ru-RU');
+          }
+        }
+
+        async function loadRates() {
+          show($('rates-loading'), true);
+          show($('rates-table-wrap'), false);
+          show($('rates-empty'), false);
+          $('rates-refresh').disabled = true;
+          setAlert('');
+
+          try {
+            var data = await requestJson('/api/valutes');
+            if (!Array.isArray(data)) throw new Error('Неожиданный формат ответа');
+
+            state.rates = data;
+            state.ratesLoaded = true;
+            // Заполняем подсказки для выбора валюты
+            $('codes').innerHTML = data
+              .map(function (item) {
+                return '<option value="' + escapeHtml(item.code) + '">' + escapeHtml(item.name) + '</option>';
+              })
+              .join('');
+
+            renderRates();
+            return true;
+          } catch (error) {
+            setAlert('Не удалось загрузить курсы: ' + error.message);
+            $('rates-meta').textContent = 'данные не загружены';
+            return false;
+          } finally {
+            show($('rates-loading'), false);
+            $('rates-refresh').disabled = false;
+          }
+        }
+
+        // ─────────────────────────── динамика
+        function drawChart(points) {
+          var box = $('chart-box');
+          state.chartLayout = null;
+
+          if (!points.length) {
+            box.innerHTML = '<div class="chart-empty">Нет данных за выбранный период</div>';
+            return;
+          }
+
+          var width = 720;
+          var height = 280;
+          var padding = { top: 18, right: 16, bottom: 30, left: 54 };
+          var innerW = width - padding.left - padding.right;
+          var innerH = height - padding.top - padding.bottom;
+
+          var values = points.map(function (p) { return p.value; });
+          var min = Math.min.apply(null, values);
+          var max = Math.max.apply(null, values);
+          var span = max - min || 1;
+          var padY = span * 0.12;
+          var yMin = min - padY;
+          var yMax = max + padY;
+
+          function x(i) {
+            if (points.length === 1) return padding.left + innerW / 2;
+            return padding.left + (innerW * i) / (points.length - 1);
+          }
+
+          function y(value) {
+            return padding.top + innerH - ((value - yMin) / (yMax - yMin)) * innerH;
+          }
+
+          var linePath = points
+            .map(function (p, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(p.value).toFixed(1); })
+            .join(' ');
+
+          var areaPath =
+            linePath +
+            ' L' + x(points.length - 1).toFixed(1) + ' ' + (padding.top + innerH) +
+            ' L' + x(0).toFixed(1) + ' ' + (padding.top + innerH) + ' Z';
+
+          var gridLines = '';
+          var gridLabels = '';
+          var steps = 4;
+          for (var s = 0; s <= steps; s++) {
+            var value = yMin + ((yMax - yMin) * s) / steps;
+            var gy = y(value).toFixed(1);
+            gridLines +=
+              '<line x1="' + padding.left + '" y1="' + gy + '" x2="' + (width - padding.right) +
+              '" y2="' + gy + '" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4" />';
+            gridLabels +=
+              '<text x="' + (padding.left - 8) + '" y="' + (Number(gy) + 4) +
+              '" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">' +
+              formatShort(value) + '</text>';
+          }
+
+          var xs = points.map(function (_, i) { return x(i); });
+          var ys = points.map(function (p) { return y(p.value); });
+
+          var dots = points
+            .map(function (p, i) {
+              return (
+                '<circle class="chart-dot" cx="' + xs[i].toFixed(1) + '" cy="' + ys[i].toFixed(1) +
+                '" r="3" fill="var(--accent)" />'
+              );
+            })
+            .join('');
+
+          var labels = '';
+          if (points.length > 0) {
+            var first = points[0].date;
+            var last = points[points.length - 1].date;
+            labels =
+              '<text x="' + padding.left + '" y="' + (height - 8) +
+              '" font-size="11" fill="currentColor" fill-opacity="0.55">' + escapeHtml(first) + '</text>' +
+              (points.length > 1
+                ? '<text x="' + (width - padding.right) + '" y="' + (height - 8) +
+                  '" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">' +
+                  escapeHtml(last) + '</text>'
+                : '');
+          }
+
+          box.innerHTML =
+            '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" ' +
+            'aria-label="График динамики курса за период">' +
+            '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />' +
+            '<stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />' +
+            '</linearGradient></defs>' +
+            gridLines +
+            '<path d="' + areaPath + '" fill="url(#area)" />' +
+            '<path d="' + linePath + '" fill="none" stroke="var(--accent)" stroke-width="2.2" ' +
+            'stroke-linejoin="round" stroke-linecap="round" />' +
+            dots +
+            gridLabels +
+            labels +
+            '</svg>';
+
+          var tip = document.createElement('div');
+          tip.className = 'chart-tip';
+          tip.hidden = true;
+          box.appendChild(tip);
+
+          state.chartLayout = { xs: xs, ys: ys, points: points, width: width, height: height };
+        }
+
+        /** Скрывает подсказку графика и снимает подсветку с точки. */
+        function hideChartTip() {
+          var box = $('chart-box');
+          var tip = box.querySelector('.chart-tip');
+          if (tip) tip.hidden = true;
+          var dots = box.querySelectorAll('.chart-dot');
+          for (var i = 0; i < dots.length; i++) {
+            dots[i].classList.remove('is-active');
+            dots[i].setAttribute('r', '3');
+          }
+        }
+
+        /** Показывает подсказку с точным курсом для ближайшей к курсору точки графика. */
+        function moveChartTip(event) {
+          var layout = state.chartLayout;
+          var box = $('chart-box');
+          var tip = box.querySelector('.chart-tip');
+          var svg = box.querySelector('svg');
+          if (!layout || !tip || !svg) return;
+
+          var rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          var vx = ((event.clientX - rect.left) / rect.width) * layout.width;
+          // За пределами области точек - прячем подсказку
+          if (vx < layout.xs[0] - 24 || vx > layout.xs[layout.xs.length - 1] + 24) {
+            hideChartTip();
+            return;
+          }
+
+          var index = 0;
+          var bestDist = Infinity;
+          for (var i = 0; i < layout.xs.length; i++) {
+            var dist = Math.abs(layout.xs[i] - vx);
+            if (dist < bestDist) {
+              bestDist = dist;
+              index = i;
+            }
+          }
+
+          var point = layout.points[index];
+          var dots = box.querySelectorAll('.chart-dot');
+          for (var j = 0; j < dots.length; j++) {
+            var active = j === index;
+            dots[j].classList.toggle('is-active', active);
+            dots[j].setAttribute('r', active ? '5.5' : '3');
+          }
+
+          tip.innerHTML =
+            '<span>' + escapeHtml(point.date) + '</span>' +
+            '<b>' + formatValue(point.value) + ' ₽</b>';
+          tip.hidden = false;
+
+          var boxRect = box.getBoundingClientRect();
+          var px = rect.left - boxRect.left + (layout.xs[index] / layout.width) * rect.width;
+          var py = rect.top - boxRect.top + (layout.ys[index] / layout.height) * rect.height;
+          var half = tip.offsetWidth / 2;
+          px = Math.max(half + 4, Math.min(boxRect.width - half - 4, px));
+          var top = py - tip.offsetHeight - 12;
+          if (top < 4) top = py + 14;
+
+          tip.style.left = px + 'px';
+          tip.style.top = top + 'px';
+        }
+
+        function renderStats(points) {
+          var stats = $('dyn-stats');
+          if (!points.length) {
+            show(stats, false);
+            return;
+          }
+
+          var values = points.map(function (p) { return p.value; });
+          var min = Math.min.apply(null, values);
+          var max = Math.max.apply(null, values);
+          var avg = values.reduce(function (sum, v) { return sum + v; }, 0) / values.length;
+          var first = values[0];
+          var last = values[values.length - 1];
+          var change = first ? ((last - first) / first) * 100 : 0;
+
+          $('stat-min').textContent = formatShort(min);
+          $('stat-max').textContent = formatShort(max);
+          $('stat-avg').textContent = formatShort(avg);
+          $('stat-change').textContent = (change > 0 ? '+' : '') + change.toFixed(2) + '%';
+
+          var box = $('stat-change-box');
+          box.className = 'stat' + (change > 0 ? ' up' : change < 0 ? ' down' : '');
+          show(stats, true);
+        }
+
+        var dynRequestSeq = 0;
+
+        async function loadDynamics() {
+          var code = $('dyn-code').value.trim();
+          var from = $('dyn-from').value;
+          var to = $('dyn-to').value;
+
+          if (!code) {
+            setAlert('Укажите код валюты, например R01235');
+            return;
+          }
+          // Локальная проверка: не гоняем заведомо неверный код в API
+          if (state.rates.length) {
+            var known = state.rates.some(function (item) {
+              return String(item.code).toUpperCase() === code.toUpperCase();
+            });
+            if (!known) {
+              setAlert('Валюта с кодом "' + code + '" не найдена. Выберите код из подсказки в поле.');
+              return;
+            }
+          }
+          if (!from || !to) {
+            setAlert('Укажите период: даты «с» и «по»');
+            return;
+          }
+          if (from > to) {
+            setAlert('Дата «с» не может быть позже даты «по»');
+            return;
+          }
+
+          var requestId = ++dynRequestSeq;
+          show($('dyn-loading'), true);
+          $('dyn-submit').disabled = true;
+          setAlert('');
+
+          try {
+            var data = await requestJson('/api/valute', {
+              code: code,
+              from: isoToApi(from),
+              to: isoToApi(to),
+            });
+            if (requestId !== dynRequestSeq) return;
+            if (!Array.isArray(data)) throw new Error('Неожиданный формат ответа');
+
+            state.chart = data;
+            drawChart(data);
+            renderStats(data);
+
+            $('dyn-meta').textContent = data.length
+              ? 'точек: ' + data.length + ' · ' + isoToApi(from) + ' - ' + isoToApi(to)
+              : 'за период данных нет';
+          } catch (error) {
+            if (requestId !== dynRequestSeq) return;
+            state.chart = [];
+            drawChart([]);
+            show($('dyn-stats'), false);
+            $('dyn-meta').textContent = 'ошибка загрузки';
+            setAlert('Не удалось загрузить динамику: ' + friendlyError(error.message));
+          } finally {
+            if (requestId === dynRequestSeq) {
+              show($('dyn-loading'), false);
+              $('dyn-submit').disabled = false;
+            }
+          }
+        }
+
+        /** Ищет валюту по коду из поля ввода (регистр не важен). */
+        function findCurrencyCode(value) {
+          var query = String(value || '').trim().toUpperCase();
+          if (!query) return null;
+          for (var i = 0; i < state.rates.length; i++) {
+            if (String(state.rates[i].code).toUpperCase() === query) return state.rates[i].code;
+          }
+          return null;
+        }
+
+        // ─────────────────────────── обработчики
+        function initDates() {
+          var to = new Date();
+          var from = new Date();
+          from.setDate(from.getDate() - 30);
+          $('dyn-to').value = toIso(to);
+          $('dyn-from').value = toIso(from);
+        }
+
+        $('rates-refresh').addEventListener('click', function () {
+          loadRates();
+        });
+
+        $('rates-search').addEventListener('input', function (event) {
+          state.filter = event.target.value;
+          renderRates();
+        });
+
+        $('sort-value').addEventListener('click', function () {
+          state.sortDesc = !state.sortDesc;
+          $('sort-mark').textContent = state.sortDesc ? '↓' : '↑';
+          renderRates();
+        });
+
+        // При выборе валюты из списка (или вводе готового кода) график обновляется сразу,
+        // без нажатия «Показать». Небольшая задержка склеивает пару событий input + change.
+        var dynAutoTimer = null;
+        function onDynCodeChanged() {
+          var code = findCurrencyCode($('dyn-code').value);
+          if (!code) return;
+          clearTimeout(dynAutoTimer);
+          dynAutoTimer = setTimeout(function () {
+            if (findCurrencyCode($('dyn-code').value) !== code) return;
+            $('dyn-code').value = code;
+            loadDynamics();
+          }, 180);
+        }
+
+        $('dyn-code').addEventListener('input', onDynCodeChanged);
+        $('dyn-code').addEventListener('change', onDynCodeChanged);
+
+        $('dyn-form').addEventListener('submit', function (event) {
+          event.preventDefault();
+          loadDynamics();
+        });
+
+        // ─────────────────────────── старт
+        (async function start() {
+          initDates();
+          apiBase = await detectApi();
+
+          var ok = await loadRates();
+          if (!ok) return;
+
+          // По умолчанию - доллар США, если он есть в списке
+          var hasUsd = state.rates.some(function (item) { return item.code === 'R01235'; });
+          $('dyn-code').value = hasUsd ? 'R01235' : (state.rates[0] ? state.rates[0].code : 'R01235');
+          loadDynamics();
+        })();
+      })();
+    </script>
+  </body>
+</html>
